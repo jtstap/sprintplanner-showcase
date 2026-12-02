@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | **What** | A route planner for Dutch trains. It shows transfers that are below the official NS minimum but can be made with a short sprint. For each transfer it shows the margin, how certain that margin is, and what it costs you if you miss it. |
-| **My role** | Product owner and designer. I defined the problem, wrote the build plan and specs, made the design and architecture decisions (logged in a register of 109 decisions), set the test strategy and checked the results. The code was written by an AI coding agent (Claude Code) working from those specs. |
+| **My role** | Product design, architecture, specs, test strategy and validation. |
 | **Stack** | Python 3.12, Starlette, Docker, GitHub Actions. Open timetable data (GTFS from OVapi, NS IFF) and the official NS API. |
 | **Result so far** | Compared with the official NS planner on 40 trips. With NS transfer rules it gives the same arrival as NS 40 out of 40 times. With my own transfer rules it finds 8 faster trips, 2 to 19 minutes faster. |
 | **Quality** | 192 automated tests, linting and a licence check on every push, and a review round on every block of work. |
@@ -94,7 +94,7 @@ Research by the Dutch passenger organisation Rover found that travellers would r
 - **192 automated tests**, all with no network access and no real clock, on small hand-made timetables. They include daylight-saving dates, boundary values such as the minimum time gain, and timetable conversion.
 - **Every push runs:** linting, formatting checks, the tests, and a check that no dependency has a GPL or AGPL licence.
 - **Every block of work gets two reviews:**
-  - an independent critical review of the full diff, with up to four rounds on the hardest block
+  - a critical review of the full diff, with up to four rounds on the hardest block
   - a check against the build plan and its "done when" criteria
 - **A bug gets a failing test first**, then the fix.
 - **External checks:** the comparison with the official NS planner, and transfer times I measure on real trips.
@@ -177,13 +177,10 @@ Where an open-source project had already solved part of the problem well, such a
 
 - **Product and UX:** the problem definition, the concept, the flow and all screens, the labels, the settings structure and the wish list.
 - **Architecture and rules:** the layering, the transfer model, how uncertainty is handled, the memory budget, and the test strategy, including the comparison with the NS planner.
-- **Directing an AI developer:**
-  - writing the build plan and specs
-  - splitting the work into blocks with clear "done when" criteria
-  - setting up the review and CI gates
-  - reviewing results against the plan
-  - deciding the trade-offs, all written down in a decision register with the question, the options, the choice, the reason and who decided. Of the 109 decisions I made 106, about 40 of them choosing between options the AI proposed; for 3 the source is unclear
+- **Process:** a written build plan, work split into blocks with clear "done when" criteria, review and CI gates, and a decision register that records each trade-off with its options and reason.
 - **Field testing:** measuring real transfers on my own trips and comparing them with what the model predicted.
+
+The code was written with Claude Code, an AI coding agent, working from my plans and specs. I reviewed the results against the plan and made the decisions.
 
 ---
 
